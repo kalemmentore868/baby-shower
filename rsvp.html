@@ -3,7 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RSVP for Dana and Kalem's baby shower</title>
+    <title>RSVP | Dana and Kalem’s Baby Shower</title>
+    <meta name="application-name" content="Dana and Kalem’s Baby Shower" />
+    <meta name="description" content="RSVP for Dana and Kalem’s baby shower on 20 December 2026 at 4:30 PM at Drew’s Pool Venue, D’Abadie." />
+    <meta name="theme-color" content="#c9e3f2" />
+    <meta property="og:site_name" content="Dana and Kalem’s Baby Shower" />
+    <meta property="og:title" content="RSVP | Dana and Kalem’s Baby Shower" />
+    <meta property="og:description" content="RSVP for Dana and Kalem’s baby shower on 20 December 2026 at 4:30 PM at Drew’s Pool Venue, D’Abadie." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="/_assets/brand/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Dana and Kalem’s winter baby shower. 20 December 2026, 4:30 PM. Drew’s Pool Venue, D’Abadie." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RSVP | Dana and Kalem’s Baby Shower" />
+    <meta name="twitter:description" content="RSVP for Dana and Kalem’s baby shower on 20 December 2026 at 4:30 PM at Drew’s Pool Venue, D’Abadie." />
+    <meta name="twitter:image" content="/_assets/brand/social-preview.png" />
+    <meta name="twitter:image:alt" content="Dana and Kalem’s winter baby shower invitation" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/_assets/brand/icon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/_assets/brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/_assets/brand/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/_assets/brand/icon-180.png" />
+    <meta name="robots" content="noindex, follow" />
+
     <style>
       @font-face {
         font-family: "Glacial Indifference";
@@ -47,6 +71,7 @@
         font: 700 24px/1.4 "Glacial Indifference", sans-serif; cursor: pointer;
       }
       button:hover { background: #246391; }
+      button:disabled { cursor: default; opacity: 0.75; }
       #submission-status { margin: 16px 0 0; font-size: 16px; }
       @media (max-width: 360px) {
         body { font-size: 18px; }
@@ -82,21 +107,7 @@
       <button type="submit">Submit</button>
       <p id="submission-status" role="status" hidden></p>
     </form>
-    <script>
-      const form = document.getElementById("rsvp-form");
-      const guestName = document.getElementById("guest-name");
-      guestName.addEventListener("input", () => {
-        guestName.setCustomValidity(guestName.value.trim() ? "" : "Please enter your name.");
-      });
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        // Submission delivery will be connected once the destination is chosen.
-        // Until then, keep the response in the form without sending or storing it.
-        const status = document.getElementById("submission-status");
-        status.textContent = "RSVP submissions will open soon. Your response has not been sent.";
-        status.hidden = false;
-        status.scrollIntoView({ block: "nearest" });
-      });
-    </script>
+    <script src="_assets/rsvp-config.js" defer></script>
+    <script src="_assets/rsvp.js" defer></script>
   </body>
 </html>
