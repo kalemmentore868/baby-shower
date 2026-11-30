@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RSVP for Dana and Kalem's baby shower</title>
+    <style>
+      @font-face {
+        font-family: "Glacial Indifference";
+        src: url("_assets/fonts/ec26e7beaebbc19630f94cac9da4fc7a.woff") format("woff");
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Glacial Indifference";
+        src: url("_assets/fonts/8c5ca845de3bc604270c3cbc9f2c454a.woff") format("woff");
+        font-weight: 700;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body { color: #000; font: 20px/1.4 "Glacial Indifference", sans-serif; }
+      form { padding: 22px 25px 20px; border: 2px solid #bf3420; border-radius: 17px; background: #fff; }
+      .field + .field { margin-top: 44px; }
+      .field-label, legend { display: block; padding: 0; font-weight: 700; }
+      input[type="text"], input[type="tel"] {
+        display: block; width: 100%; height: 52px; margin-top: 12px;
+        padding: 10px 12px; border: 1px solid #808080; border-radius: 8px;
+        background: #fff; color: #000; font: inherit;
+      }
+      fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+      .choices { display: grid; gap: 10px; margin-top: 12px; }
+      .choice { position: relative; display: block; cursor: pointer; }
+      .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .choice span {
+        display: flex; align-items: center; min-height: 110px; padding: 16px 12px;
+        border: 2px solid transparent; border-radius: 9px; background: #e0e0e0;
+      }
+      .choice input:checked + span { border-color: #bf3420; background: #f6ece8; }
+      .choice input:checked + span::after { content: "✓"; margin-left: auto; padding-left: 8px; color: #bf3420; font-weight: 700; }
+      input:focus-visible, button:focus-visible, .choice input:focus-visible + span {
+        outline: 3px solid #7d9a1a; outline-offset: 3px;
+      }
+      button {
+        display: block; width: 100%; min-height: 58px; margin-top: 20px; padding: 10px;
+        border: 0; border-radius: 25px; color: #fff; background: #000;
+        font: 700 24px/1.4 "Glacial Indifference", sans-serif; cursor: pointer;
+      }
+      button:hover { background: #292929; }
+      #submission-status { margin: 16px 0 0; font-size: 16px; }
+      @media (max-width: 360px) {
+        body { font-size: 18px; }
+        form { padding: 20px 18px; }
+        .field + .field { margin-top: 32px; }
+        .choice span { min-height: 92px; }
+      }
+    </style>
+  </head>
+  <body>
+    <form id="rsvp-form">
+      <div class="field">
+        <label class="field-label" for="guest-name">Your name<span aria-hidden="true">*</span></label>
+        <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+      </div>
+      <fieldset class="field">
+        <legend>Are you coming?<span aria-hidden="true">*</span></legend>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="attendance" value="yes" required />
+            <span>Yes! I'll be there</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="attendance" value="no" required />
+            <span>Can't make it this time.</span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="field-label" for="guest-phone">Please share your phone number so we can reach out with updates if needed</label>
+        <input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+      </div>
+      <button type="submit">Submit</button>
+      <p id="submission-status" role="status" hidden></p>
+    </form>
+    <script>
+      const form = document.getElementById("rsvp-form");
+      const guestName = document.getElementById("guest-name");
+      guestName.addEventListener("input", () => {
+        guestName.setCustomValidity(guestName.value.trim() ? "" : "Please enter your name.");
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        // Submission delivery will be connected once the destination is chosen.
+        // Until then, keep the response in the form without sending or storing it.
+        const status = document.getElementById("submission-status");
+        status.textContent = "RSVP submissions will open soon. Your response has not been sent.";
+        status.hidden = false;
+        status.scrollIntoView({ block: "nearest" });
+      });
+    </script>
+  </body>
+</html>
