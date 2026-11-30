@@ -1,0 +1,8 @@
+/* Hide the injected badge before the cleanup script runs. */
+#nl-badge,
+#nl-card,
+button.nl-badge[aria-controls="nl-card"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
