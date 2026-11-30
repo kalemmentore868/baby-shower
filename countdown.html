@@ -8,17 +8,17 @@
       * { box-sizing: border-box; }
       html, body { height: 100%; margin: 0; background: transparent; }
       body { display: grid; place-items: center; font-family: Arial, sans-serif; }
-      .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; padding: 0 4%; text-align: center; color: #bb412f; }
+      .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; padding: 0 4%; text-align: center; color: #246391; }
       .unit { position: relative; }
       .value, .separator { font-size: clamp(24px, 11.4vw, 68px); font-weight: 400; font-variant-numeric: tabular-nums; line-height: 1.1; }
       .value { display: block; }
       .separator { position: absolute; top: -0.03em; left: 100%; transform: translateX(-50%); }
-      #seconds { color: #191919; }
+      #seconds { color: #163f62; }
       .label { display: block; margin-top: clamp(6px, 2vw, 12px); font-size: clamp(9px, 3.3vw, 20px); font-weight: 400; text-transform: uppercase; }
     </style>
   </head>
   <body>
-    <div class="countdown" role="timer" aria-label="Time until Dana and Kalem's baby shower on 19 December 2026 at 4:30 p.m. Barbados time">
+    <div class="countdown" role="timer" aria-label="Time until Dana and Kalem's baby shower on 20 December 2026 at 4:30 p.m. Barbados time">
       <div class="unit"><span class="value" id="days">00</span><span class="separator" aria-hidden="true">:</span><span class="label">Days</span></div>
       <div class="unit"><span class="value" id="hours">00</span><span class="separator" aria-hidden="true">:</span><span class="label">Hours</span></div>
       <div class="unit"><span class="value" id="minutes">00</span><span class="separator" aria-hidden="true">:</span><span class="label">Minutes</span></div>
@@ -26,7 +26,7 @@
     </div>
     <script>
       // Preserve the invitation's 4:30 p.m. start time in Barbados (UTC-04:00).
-      const eventTime = Date.parse("2026-12-19T16:30:00-04:00");
+      const eventTime = Date.parse("2026-12-20T16:30:00-04:00");
       function updateCountdown() {
         const remaining = Math.max(0, Math.floor((eventTime - Date.now()) / 1000));
         const values = {
