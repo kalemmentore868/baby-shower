@@ -7,3 +7,8 @@
 @media(max-width:850px){.topbar{padding:22px 30px}.hero{padding:38px 30px}.hero h1{font-size:56px}.wishlist{padding:0 30px 36px}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}.hero-art img{width:118%;margin-left:-8%}.hero::after{right:40%;font-size:27px}}
 @media(max-width:540px){.topbar{padding:18px 20px;font-size:14px;gap:12px}.hero{grid-template-columns:1fr;padding:30px 24px 20px;gap:0}.hero-copy{text-align:center}.hero-copy>p:not(.handwritten){margin-left:auto;margin-right:auto;max-width:340px}.hero h1{font-size:52px;margin-bottom:16px}.hero .handwritten{font-size:27px}.hero-copy .event-date{margin-top:16px!important}.hero-art{width:90%;max-width:340px;margin:8px auto -12px}.hero-art img{width:100%;margin:0}.hero::after{right:20px;top:84px;font-size:22px}.wishlist{padding:0 22px 32px}.wishlist-heading{display:block;padding-top:25px}.wishlist h2{font-size:31px}.gift-count{margin-top:10px!important}.filters{gap:7px;margin:20px 0 25px}.filters button{padding:7px 13px;font-size:15px}.gift-grid{grid-template-columns:1fr;gap:32px}.gift-image{aspect-ratio:24/15}.gift-card h3{font-size:25px}.gift-content{padding-top:15px}.gift-description{margin-bottom:15px}.gift-actions{grid-template-columns:1fr}.registry-note{margin-top:28px}.thanks h2{font-size:28px}dialog{padding:30px 24px}.thanks{padding:28px 24px 35px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* Fit the Snowflake heading without changing the surrounding layout. */
+.hero h1{font-size:clamp(42px,4.7vw,62px)}
+@media(max-width:850px){.hero h1{font-size:42px}}
+@media(max-width:540px){.hero h1{font-size:clamp(34px,10.5vw,48px)}}

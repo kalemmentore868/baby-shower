@@ -107,7 +107,7 @@ grant execute on function public.reserve_registry_gift(uuid,uuid,text,integer,te
 insert into public.registry_gifts(name,description,category,quantity_needed,image_url,sort_order) values
 ('Bottle starter set','A small starter set of baby bottles. Any suitable brand is welcome.','Feeding',1,'/_assets/registry/bottles.svg',10),
 ('Muslin burp cloths','A pack of soft, washable burp cloths for everyday feeds and little spills.','Feeding',3,'/_assets/registry/cloths.svg',20),
-('Cotton onesies · 0–3 months','Lightweight cotton onesies for our little Who. A pack counts as one gift.','Clothing',2,'/_assets/registry/onesie.svg',30),
+('Cotton onesies · 0–3 months','Lightweight cotton onesies for our little Snowflake. A pack counts as one gift.','Clothing',2,'/_assets/registry/onesie.svg',30),
 ('Cotton onesies · 3–6 months','A few comfy outfits to grow into. A pack counts as one gift.','Clothing',2,'/_assets/registry/onesie.svg',40),
 ('Hooded baby towels','Soft hooded towels for warm cuddles after bath time. A set counts as one gift.','Bath time',2,'/_assets/registry/towel.svg',50),
 ('Baby bathtub','A simple baby bathtub for supervised bath time.','Bath time',1,'/_assets/registry/bath.svg',60),
